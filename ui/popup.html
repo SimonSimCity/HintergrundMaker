@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live-Vorschau — HintergrundMaker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="popup-body">
+  <div id="popupStage" class="popup-stage">
+    <div id="popupImageWrap" class="image-wrap">
+      <img id="popupImg" class="stage-img" alt="Live Key" />
+      <div id="popupDarkOverlay" class="dark-overlay" style="opacity: 0.5;"></div>
+      <img id="popupLyricsOverlay" class="lyrics-overlay" src="assets/lyrics-overlay-de.png" alt="" />
+    </div>
+  </div>
+
+  <!-- Transient Live Value Badge -->
+  <div id="liveBadge" class="popup-badge">
+    <span class="live-dot"></span>
+    <span id="liveBadgeText">50 %</span>
+  </div>
+
+  <!-- Auto-Hiding Translucent Dark Glass HUD -->
+  <div id="popupHud" class="popup-hud">
+    <div style="display: flex; align-items: center; gap: 7px; margin-right: 6px;">
+      <span id="hudStatusDot" class="live-dot"></span>
+      <span id="hudModeLabel" style="font-size: 11.5px; font-weight: 600;">LIVE</span>
+    </div>
+
+    <div id="hudSliderGroup" style="display: flex; align-items: center; gap: 8px;">
+      <input id="hudSlider" class="minimal-slider" style="width: 180px;" type="range" min="0" max="100" step="1" value="50" />
+      <span id="hudPercentText" style="width: 44px; text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;">50 %</span>
+      <div class="dock-divider" style="background: #2e2e2b; margin: 0 2px;"></div>
+    </div>
+
+    <button id="hudHoldOriginalBtn" class="btn btn-secondary" type="button" data-i18n="popup.original" data-i18n-title="popup.originalTitle" title="Gedrückt halten für Original (Leertaste)">Original</button>
+
+    <button id="hudLyricsBtn" class="toggle-pill active" type="button" data-i18n-title="popup.lyricsTitle" title="Liedtext umschalten (T)">
+      <span class="pill-dot"></span>
+      <span data-i18n="popup.lyrics">Liedtext</span>
+    </button>
+
+    <button id="hudMonitorBtn" class="btn btn-secondary hidden" type="button" data-i18n="popup.monitor" data-i18n-title="popup.monitorTitle" title="Auf nächsten Bildschirm verschieben">Bildschirm</button>
+
+    <button id="hudFullscreenBtn" class="btn btn-secondary" type="button" data-i18n-title="popup.fullscreenTitle" title="Vollbild umschalten (F11 / Doppelklick)">Vollbild</button>
+
+    <button id="hudTopmostBtn" class="toggle-pill" type="button" data-i18n-title="popup.topmostTitle" title="Immer im Vordergrund">
+      <span class="pill-dot"></span>
+      <span data-i18n="popup.topmost">Oben</span>
+    </button>
+
+    <button id="hudCloseBtn" class="btn btn-ghost" style="padding: 5px 8px;" type="button" data-i18n-title="popup.closeTitle" title="Schließen (Esc)">✕</button>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

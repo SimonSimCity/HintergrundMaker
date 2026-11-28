@@ -1,0 +1,45 @@
+# HintergrundMaker
+
+Minimalistisches Windows-Desktop-Tool (**Rust + Tauri v2**) für Event-Techniker, das helle Hintergrundbilder mit einer pixelgenauen schwarzen Abdunklungsebene versieht und sauber als `Main` (Original) und `Key` (abgedunkelt für weiße Liedtexte) verwaltet — inklusive direktem **Blackmagic ATEM Media-Pool-Upload**.
+
+## Direkt starten (Standalone-EXE)
+
+Einfach **`HintergrundMaker.exe`** (nur ~4,4 MB) doppelklicken — fertig.
+
+- **Keine Installation nötig**, keine `.NET`-Runtime, keine VC++-Redistributable, keine Begleitdateien.
+- Kann direkt auf beliebige Windows-10/11-Rechner kopiert und weitergegeben werden (nutzt die integrierte Windows-WebView2-Engine).
+- Alle UI-Assets, Icons und Liedtext-Vorschau sind direkt in die `.exe` eingebettet.
+
+## Funktionen
+
+- **Side-by-Side Editor**: Links **Original (`Main`)**, rechts **Key (abgedunkelt)** mit realistischer weißer Liedtext-Vorschau (standardmäßig aktiv, jederzeit umschaltbar, wird nie exportiert).
+- **Drag & Drop, Dateiauswahl & Zwischenablage (`Strg+V`)**: Unterstützt PNG, JPG, WebP, BMP, TIFF, GIF inkl. EXIF-Orientierung, ohne Quelldateien zu sperren.
+- **Präziser Abdunklungs-Slider (`0–100 %`)**: Konfigurierbarer Standardwert, Schnell-Presets (`30 %`, `50 %`, `70 %`), Mausrad-Feinjustierung, Standard zurücksetzen/speichern.
+- **Fullsize Live-Popup**: Eigenes Vorschaufenster mit Echtzeit-Synchronisation beim Schieben am Slider, Vollbild (`F11`/Doppelklick), Original-Vergleich (`Leertaste`), Liedtext-Toggle (`T`), „Immer im Vordergrund“ und Multi-Monitor-Wechsel.
+- **Sauberer Export**: Optionaler Bildname oder automatische Nummerierung (`001`, `002`, …), 3 wählbare Ordnerstrukturen, verlustfreie 1:1-Kopie für `Main` bei Originalformat.
+- **Bibliothek**: Übersicht aller exportierten Paare mit Suche, Sortierung, Klick-Wechsel zwischen `Key`/`Main`, **„Im Explorer“** (markiert Datei direkt), Live-Popup, erneutem Bearbeiten und minimalistischem Bestätigungsdialog beim Löschen.
+- **Blackmagic ATEM Integration (UDP Port 9910)**:
+  - **mDNS Auto-Discovery** (`_blackmagic._tcp.local.`) oder manuelle IP-Eingabe in den Einstellungen (`ATEM`-Tab) inkl. Verbindungstest.
+  - Lädt `Main` und `Key` (Rec.709 10-bit YCbCr 4:2:2 + 12-bit Alpha, RLE-komprimiert) auf die nächsten **2 freien Slots** im Media Pool (überschreibt keine belegten Slots).
+  - Option **„Direkt anwenden“**: Schaltet Media Player 1 auf `Main` und Media Player 2 auf `Key`.
+- **Heller & Dunkler Modus**: Minimalistisches Design mit 1-Klick-Theme-Wechsel (Standard: Hell).
+- **Mehrsprachig (Deutsch · English · Norsk)**: Direkt in den Einstellungen umschaltbar und dauerhaft gespeichert — inklusive passendem Liedtext-Vorschaubild für jede Sprache.
+
+## Selbst kompilieren (Rust)
+
+Voraussetzungen: [Rust (`rustup`)](https://rustup.rs/) und MSVC C++ Build Tools.
+
+```powershell
+# Unit-Tests ausführen (Bildverarbeitung, Export, Bibliothek, ATEM YUV/RLE/mDNS)
+cargo test --manifest-path src-tauri\Cargo.toml
+
+# Optimierte Standalone-EXE bauen
+cargo build --release --manifest-path src-tauri\Cargo.toml
+```
+
+Die fertige Datei liegt unter `src-tauri\target\release\HintergrundMaker.exe`.
+
+## Einstellungen & Logs
+
+- Benutzereinstellungen: `%APPDATA%\HintergrundMaker\settings.json`
+- Letztes ATEM-Protokoll (bei Bedarf zur Diagnose): `%APPDATA%\HintergrundMaker\atem_last.log`

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HintergrundMaker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== MINIMAL TOP BAR ==================== -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/app-icon.png" alt="" class="brand-logo" />
+        <span class="brand-title">HintergrundMaker</span>
+      </div>
+
+      <nav class="segmented" aria-label="Navigation">
+        <button id="tabEditorBtn" class="seg-btn active" type="button" data-i18n="tab.editor">Editor</button>
+        <button id="tabLibraryBtn" class="seg-btn" type="button">Bibliothek</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="btn btn-ghost icon-btn" type="button" title="Dunkler Modus">
+          <!-- Moon (Light Mode) -->
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Sun (Dark Mode) -->
+          <svg id="iconSun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <button id="openFolderTopBtn" class="btn btn-ghost icon-btn" type="button" data-i18n-title="topbar.openFolder" title="Ausgabeordner im Explorer öffnen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+        </button>
+
+        <button id="openSettingsBtn" class="btn btn-ghost icon-btn" type="button" data-i18n-title="topbar.settings" title="Einstellungen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+      <!-- 1. EDITOR VIEW -->
+      <section id="editorView" class="view-panel">
+        <!-- Empty Dropzone -->
+        <div id="emptyDropState" class="empty-center">
+          <div id="dropzoneCard" class="dropzone-card">
+            <div class="dropzone-inner">
+              <div class="dropzone-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <h2 class="dropzone-title" data-i18n="drop.title">Bild hierher ziehen</h2>
+              <button id="browseImageEmptyBtn" class="btn btn-primary" type="button" data-i18n="drop.chooseFile">Datei auswählen</button>
+              <span class="dropzone-hint" data-i18n="drop.hint">PNG · JPG · WebP · BMP · Strg+V</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Workspace -->
+        <div id="activeEditorState" class="editor-active hidden">
+          <div class="dual-stage">
+            <!-- LEFT: ORIGINAL -->
+            <div class="stage-col">
+              <div class="stage-header">
+                <span class="stage-label" data-i18n="stage.original">ORIGINAL</span>
+                <span id="imageMetaSummary" class="stage-meta"></span>
+              </div>
+              <div class="stage-frame">
+                <div id="origWrap" class="image-wrap">
+                  <img id="origPreviewImg" class="stage-img" alt="Original" />
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: KEY -->
+            <div class="stage-col">
+              <div class="stage-header">
+                <div class="stage-label-group">
+                  <span class="stage-label" data-i18n="stage.key">KEY</span>
+                  <span id="keyPercentBadge" class="stage-badge">50 %</span>
+                </div>
+                <button id="lyricsToggleBtn" class="toggle-pill active" type="button" data-i18n-title="stage.lyricsTitle" title="Liedtext-Vorschau ein-/ausblenden (wird nicht exportiert)">
+                  <span class="pill-dot"></span>
+                  <span data-i18n="stage.lyrics">Liedtext</span>
+                </button>
+              </div>
+              <div class="stage-frame">
+                <div id="keyWrap" class="image-wrap">
+                  <img id="keyPreviewImg" class="stage-img" alt="Key" />
+                  <div id="keyDarkOverlay" class="dark-overlay" style="opacity: 0.5;"></div>
+                  <img id="keyLyricsOverlay" class="lyrics-overlay" src="assets/lyrics-overlay-de.png" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FLOATING BOTTOM DOCK -->
+          <div class="dock-wrap">
+            <div class="floating-dock">
+              <button id="changeImageBtn" class="btn btn-ghost" type="button" data-i18n-title="dock.imageTitle" title="Anderes Bild auswählen (Strg+O)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span data-i18n="dock.image">Bild</span>
+              </button>
+
+              <div class="dock-divider"></div>
+
+              <span class="dock-label" data-i18n="dock.darkness">Abdunklung</span>
+              <input id="darknessSlider" class="minimal-slider dock-slider" type="range" min="0" max="100" step="1" value="50" />
+              <span id="dockPercentText" class="dock-percent">50 %</span>
+
+              <button class="btn chip-btn preset-btn" type="button" data-val="30">30%</button>
+              <button class="btn chip-btn preset-btn" type="button" data-val="50">50%</button>
+              <button class="btn chip-btn preset-btn" type="button" data-val="70">70%</button>
+
+              <button id="resetDefaultBtn" class="btn btn-ghost icon-btn-sm" type="button" title="Auf Standard zurücksetzen">
+                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="1 4 1 10 7 10" />
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                </svg>
+              </button>
+
+              <button id="saveDefaultBtn" class="btn btn-ghost icon-btn-sm" type="button" data-i18n-title="dock.saveDefault" title="Aktuellen Wert als Standard speichern">
+                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </button>
+
+              <div class="dock-divider"></div>
+
+              <button id="livePopupBtn" class="btn btn-secondary" type="button" data-i18n-title="dock.livePopupTitle" title="Key-Vorschau live in voller Größe öffnen">
+                <span id="livePopupDot" class="live-dot hidden"></span>
+                <svg id="livePopupIcon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+                <span data-i18n="dock.livePopup">Live-Popup</span>
+              </button>
+
+              <button id="exportBtn" class="btn btn-primary" type="button" data-i18n-title="dock.exportTitle" title="Main und Key exportieren (Strg+S)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="exportBtnText">Exportieren</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. LIBRARY VIEW -->
+      <section id="libraryView" class="view-panel hidden">
+        <div class="library-header">
+          <div>
+            <h1 class="library-title" data-i18n="lib.title">Bibliothek</h1>
+            <div id="libraryPathLabel" class="library-path"></div>
+          </div>
+
+          <div class="library-controls">
+            <input id="librarySearchInput" class="text-input" type="text" data-i18n-placeholder="lib.searchPlaceholder" placeholder="Suchen…" style="width: 210px;" />
+            <select id="librarySortSelect" class="select-input">
+              <option value="newest" data-i18n="lib.sortNewest">Neueste zuerst</option>
+              <option value="name-asc" data-i18n="lib.sortNameAsc">Name (A–Z)</option>
+              <option value="name-desc" data-i18n="lib.sortNameDesc">Name (Z–A)</option>
+            </select>
+            <button id="refreshLibraryBtn" class="btn btn-secondary icon-btn" type="button" data-i18n-title="lib.refreshTitle" title="Aktualisieren">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+            </button>
+            <button id="openFolderLibBtn" class="btn btn-primary" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+              <span data-i18n="lib.openExplorer">Im Explorer öffnen</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="libraryEmptyState" class="library-empty hidden">
+          <div style="font-size: 15.5px; font-weight: 600;" data-i18n="lib.emptyTitle">Keine Hintergründe vorhanden</div>
+          <button id="switchToEditorBtn" class="btn btn-secondary" type="button" data-i18n="lib.goToEditor">Zum Editor</button>
+        </div>
+
+        <div id="libraryScroll" class="library-scroll hidden">
+          <div id="libraryGrid" class="library-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== DRAG OVERLAY ==================== -->
+  <div id="dragOverlay" class="drag-overlay hidden">
+    <div class="drag-overlay-frame" data-i18n="drop.release">Loslassen zum Öffnen</div>
+  </div>
+
+  <!-- ==================== FLOATING TOAST ==================== -->
+  <div id="toastBar" class="toast hidden">
+    <span id="toastText"></span>
+    <button id="toastExplorerBtn" class="toast-action hidden" type="button" data-i18n="toast.explorer">Explorer</button>
+    <button id="toastCloseBtn" class="toast-close" type="button">✕</button>
+  </div>
+
+  <!-- ==================== EXPORT MODAL ==================== -->
+  <div id="exportModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-md">
+      <div class="modal-body" style="padding: 22px 24px 18px;">
+        <h2 class="modal-title" data-i18n="export.title">Exportieren</h2>
+
+        <input id="exportNameInput" class="text-input" type="text" data-i18n-placeholder="export.namePlaceholder" placeholder="Name (optional)" />
+
+        <div class="surface-card" style="padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;">
+          <div class="preview-file-row">
+            <span class="preview-tag">MAIN</span>
+            <span id="exportMainPreview" style="font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+          </div>
+          <div class="preview-file-row">
+            <span class="preview-tag">KEY</span>
+            <span id="exportKeyPreview" style="font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+          </div>
+        </div>
+
+        <!-- ATEM Upload Card -->
+        <div class="surface-card" style="padding: 11px 13px;">
+          <div class="row-between">
+            <label id="exportAtemRow" class="switch-row">
+              <input id="exportAtemToggle" class="switch-input" type="checkbox" />
+              <span data-i18n="export.atemUpload">Auf ATEM hochladen</span>
+            </label>
+            <span id="exportAtemTarget" class="mono" style="font-size: 11.5px; color: var(--text-muted);"></span>
+          </div>
+
+          <div id="exportAtemSubPanel" class="hidden" style="margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border-subtle);">
+            <label class="switch-row">
+              <input id="exportAtemApplyToggle" class="switch-input" type="checkbox" />
+              <span data-i18n="export.atemApply">Direkt anwenden (MP 1 Main · MP 2 Key)</span>
+            </label>
+            <div id="exportAtemHint" style="margin: 5px 0 0 48px; font-size: 11px; color: var(--text-muted);"></div>
+          </div>
+
+          <div id="exportAtemNoIpHint" class="hidden" style="margin: 6px 0 0 48px; font-size: 11.5px; color: var(--text-muted);" data-i18n="export.atemNoIp">
+            Keine ATEM IP in den Einstellungen hinterlegt.
+          </div>
+        </div>
+
+        <div id="exportConflictBanner" class="warning-banner hidden" data-i18n="export.conflict">
+          Existiert bereits — wird überschrieben.
+        </div>
+
+        <div class="row-between" style="margin-top: 8px;">
+          <button id="exportAutoNumBtn" class="btn btn-secondary" type="button">Ohne Name (#001)</button>
+          <div class="row-gap">
+            <button id="exportCancelBtn" class="btn btn-ghost" type="button" data-i18n="export.cancel">Abbrechen</button>
+            <button id="exportConfirmBtn" class="btn btn-primary" type="button" data-i18n="export.confirm">Exportieren</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="settings.title">Einstellungen</h2>
+        <div class="segmented">
+          <button id="settingsTabGeneral" class="seg-btn active" type="button" style="min-width: 82px;" data-i18n="settings.tabGeneral">Allgemein</button>
+          <button id="settingsTabAtem" class="seg-btn" type="button" style="min-width: 72px;" data-i18n="settings.tabAtem">ATEM</button>
+        </div>
+      </div>
+
+      <!-- Page 1: General -->
+      <div id="settingsGeneralPage" class="modal-body">
+        <div class="surface-card" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="row-between">
+            <span class="card-heading" data-i18n="settings.appearance">Erscheinungsbild</span>
+            <div class="segmented">
+              <button id="themeLightBtn" class="seg-btn active" type="button" style="min-width: 68px;" data-i18n="settings.themeLight">Hell</button>
+              <button id="themeDarkBtn" class="seg-btn" type="button" style="min-width: 68px;" data-i18n="settings.themeDark">Dunkel</button>
+            </div>
+          </div>
+
+          <div class="row-between" style="padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+            <span class="card-heading" data-i18n="settings.language">Sprache</span>
+            <div class="segmented">
+              <button id="langDeBtn" class="seg-btn active" type="button" style="min-width: 72px;">Deutsch</button>
+              <button id="langEnBtn" class="seg-btn" type="button" style="min-width: 72px;">English</button>
+              <button id="langNoBtn" class="seg-btn" type="button" style="min-width: 72px;">Norsk</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="row-between">
+            <span class="card-heading" data-i18n="settings.defaultDarkness">Standard-Abdunklung</span>
+            <span id="settingsDarknessVal" style="font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums;">50 %</span>
+          </div>
+          <div style="margin-top: 10px;">
+            <input id="settingsDarknessSlider" class="minimal-slider" style="width: 100%;" type="range" min="0" max="100" step="1" value="50" />
+          </div>
+          <div class="settings-preview-box">
+            <div id="settingsPreviewDark" class="dark-overlay" style="opacity: 0.5;"></div>
+            <img class="lyrics-overlay" src="assets/lyrics-overlay-de.png" alt="" style="padding: 4px;" />
+          </div>
+          <label class="switch-row">
+            <input id="settingsShowLyricsToggle" class="switch-input" type="checkbox" />
+            <span data-i18n="settings.showLyricsDefault">Liedtext standardmäßig auf Key-Vorschau anzeigen</span>
+          </label>
+        </div>
+
+        <div class="surface-card">
+          <span class="card-heading" style="display: block; margin-bottom: 8px;" data-i18n="settings.outputFolder">Ausgabeordner</span>
+          <div class="row-gap">
+            <input id="settingsOutputDirInput" class="text-input" style="flex: 1;" type="text" data-i18n-placeholder="settings.pathPlaceholder" placeholder="Pfad" />
+            <button id="settingsBrowseFolderBtn" class="btn btn-secondary" type="button" data-i18n="settings.browse">Wählen…</button>
+            <button id="settingsOpenFolderBtn" class="btn btn-ghost icon-btn" type="button" data-i18n-title="lib.openExplorer" title="Im Explorer öffnen">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="two-col" style="margin-top: 14px;">
+            <div>
+              <label class="field-label" for="settingsFolderStructure" data-i18n="settings.folderStructure">Ordnerstruktur</label>
+              <select id="settingsFolderStructure" class="select-input" style="width: 100%;">
+                <option value="SubfolderPerBackground" data-i18n="settings.structSubfolder">Unterordner pro Bild</option>
+                <option value="FlatInOutputFolder" data-i18n="settings.structFlat">Flach im Ordner</option>
+                <option value="SeparateMainAndKeyFolders" data-i18n="settings.structSeparate">Getrennt (Main / Key)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="settingsExportFormat" data-i18n="settings.format">Format</label>
+              <select id="settingsExportFormat" class="select-input" style="width: 100%;">
+                <option value="KeepOriginal" data-i18n="settings.formatKeep">Originalformat</option>
+                <option value="Png" data-i18n="settings.formatPng">PNG</option>
+                <option value="Jpeg" data-i18n="settings.formatJpg">JPG (95 %)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="settingsStructureExample" class="mono" style="margin-top: 9px; font-size: 11px; color: var(--text-muted);"></div>
+        </div>
+
+        <div class="surface-card">
+          <div class="row-between" style="margin-bottom: 10px;">
+            <span class="card-heading" data-i18n="settings.numbering">Nummerierung (ohne Namen)</span>
+            <span id="settingsNumberingExample" class="mono" style="font-size: 11.5px; color: var(--text-secondary);"></span>
+          </div>
+          <div class="two-col" style="grid-template-columns: 1fr 150px;">
+            <div>
+              <label class="field-label" for="settingsPrefixInput" data-i18n="settings.prefix">Präfix (optional)</label>
+              <input id="settingsPrefixInput" class="text-input" style="width: 100%;" type="text" data-i18n-placeholder="settings.prefixPlaceholder" placeholder="Kein Präfix" />
+            </div>
+            <div>
+              <label class="field-label" for="settingsDigitsSelect" data-i18n="settings.digits">Stellen</label>
+              <select id="settingsDigitsSelect" class="select-input" style="width: 100%;">
+                <option value="1" data-i18n="settings.digits1">1 (1, 2)</option>
+                <option value="2" data-i18n="settings.digits2">2 (01, 02)</option>
+                <option value="3" data-i18n="settings.digits3">3 (001, 002)</option>
+                <option value="4" data-i18n="settings.digits4">4 (0001)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 2: ATEM -->
+      <div id="settingsAtemPage" class="modal-body hidden">
+        <div class="surface-card">
+          <span class="card-heading" style="display: block; margin-bottom: 10px;" data-i18n="settings.atemConnection">ATEM Verbindung</span>
+          <label class="field-label" for="settingsAtemIpInput" data-i18n="settings.atemIpLabel">IP-Adresse</label>
+          <div class="row-gap">
+            <input id="settingsAtemIpInput" class="text-input mono" style="flex: 1;" type="text" placeholder="192.168.10.240" />
+            <button id="settingsTestAtemBtn" class="btn btn-secondary" type="button" data-i18n="settings.atemTest">Verbindung testen</button>
+          </div>
+          <div id="settingsAtemStatusBox" class="atem-status-box hidden">
+            <span id="settingsAtemStatusDot" class="live-dot"></span>
+            <span id="settingsAtemStatusText"></span>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="row-between" style="margin-bottom: 8px;">
+            <span class="card-heading" data-i18n="settings.atemScanTitle">Im Netzwerk suchen</span>
+            <button id="settingsDiscoverBtn" class="btn btn-secondary" style="padding: 6px 12px;" type="button" data-i18n="settings.atemScanBtn">Suchen</button>
+          </div>
+          <div id="settingsDiscoveryStatus" style="font-size: 11.5px; color: var(--text-muted);" data-i18n="settings.atemScanIdle">
+            Findet Blackmagic ATEM Switcher automatisch per mDNS im lokalen Netzwerk.
+          </div>
+          <div id="settingsDiscoveredList"></div>
+        </div>
+
+        <div class="surface-card" style="display: flex; flex-direction: column; gap: 11px;">
+          <span class="card-heading" data-i18n="settings.atemDefaultsTitle">Export-Standard</span>
+          <label class="switch-row">
+            <input id="settingsAtemUploadDefault" class="switch-input" type="checkbox" />
+            <span data-i18n="settings.atemUploadDefault">Beim Export standardmäßig auf ATEM hochladen</span>
+          </label>
+          <label class="switch-row">
+            <input id="settingsAtemApplyDefault" class="switch-input" type="checkbox" />
+            <span data-i18n="settings.atemApplyDefault">Direkt anwenden (MP 1 → Main · MP 2 → Key)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="settingsResetBtn" class="btn btn-ghost" type="button" data-i18n="settings.reset">Zurücksetzen</button>
+        <div class="modal-footer-right">
+          <button id="settingsCancelBtn" class="btn btn-ghost" type="button" data-i18n="settings.cancel">Abbrechen</button>
+          <button id="settingsSaveBtn" class="btn btn-primary" type="button" data-i18n="settings.save">Speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRM DIALOG ==================== -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-body" style="padding: 22px 24px;">
+        <h2 id="confirmTitle" class="modal-title" style="font-size: 16.5px;" data-i18n="confirm.title">Bestätigen</h2>
+        <p id="confirmMessage" style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-secondary);"></p>
+        <div class="row-gap" style="justify-content: flex-end; margin-top: 12px;">
+          <button id="confirmCancelBtn" class="btn btn-ghost" type="button" data-i18n="confirm.cancel">Abbrechen</button>
+          <button id="confirmOkBtn" class="btn btn-danger" type="button">Löschen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
