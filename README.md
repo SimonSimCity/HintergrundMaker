@@ -1,8 +1,17 @@
 # HintergrundMaker
 
-Minimalistisches Windows-Desktop-Tool (**Rust + Tauri v2**) für Event-Techniker, das helle Hintergrundbilder mit einer pixelgenauen schwarzen Abdunklungsebene versieht und sauber als `Main` (Original) und `Key` (abgedunkelt für weiße Liedtexte) verwaltet — inklusive direktem **Blackmagic ATEM Media-Pool-Upload**.
+Minimalistisches Desktop-Tool für Windows und macOS (**Rust + Tauri v2**) für Event-Techniker, das helle Hintergrundbilder mit einer pixelgenauen schwarzen Abdunklungsebene versieht und sauber als `Main` (Original) und `Key` (abgedunkelt für weiße Liedtexte) verwaltet — inklusive direktem **Blackmagic ATEM Media-Pool-Upload**.
 
-## Direkt starten (Standalone-EXE)
+## Download
+
+Fertige Builds gibt es unter **[Releases](https://github.com/SimonSimCity/HintergrundMaker/releases)**:
+
+- **Windows:** `HintergrundMaker.exe`
+- **macOS (Apple Silicon & Intel):** `HintergrundMaker-macOS.dmg` bzw. `.zip`
+
+Builds entstehen automatisch per GitHub Actions (`.github/workflows/build.yml`) bei jedem Push auf `main`; ein Tag `v*` (z. B. `v2.1.0`) erzeugt ein Release mit beiden Dateien.
+
+## Windows: Direkt starten (Standalone-EXE)
 
 Einfach **`HintergrundMaker.exe`** (nur ~4,4 MB) doppelklicken — fertig.
 

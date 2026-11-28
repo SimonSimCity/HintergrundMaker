@@ -12,3 +12,6 @@ src-tauri/target/
 Thumbs.db
 .vs/
 .vscode/
+
+# Build-Ausgaben (Downloads über GitHub Releases)
+*.exe
