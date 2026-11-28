@@ -867,9 +867,15 @@
         if (!$("exportModal").classList.contains("hidden")) { closeExportModal(); return; }
         if (!$("settingsModal").classList.contains("hidden")) { closeSettingsModal(true); return; }
       }
-      if (e.ctrlKey && !e.altKey) {
+      const primaryMod = I18N.IS_MAC ? e.metaKey : e.ctrlKey;
+      if (primaryMod && !e.altKey) {
         const k = e.key.toLowerCase();
-        if (k === "o") {
+        if (k === "v" && I18N.IS_MAC) {
+          // WKWebView liefert ohne fokussiertes Eingabefeld kein paste-Event -> Zwischenablage nativ lesen
+          if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+          e.preventDefault();
+          pasteClipboardImageNative();
+        } else if (k === "o") {
           e.preventDefault();
           pickAndLoadImage();
         } else if ((k === "s" || k === "e") && state.hasImage && !state.isExporting) {
@@ -884,8 +890,9 @@
     window.addEventListener("drop", (e) => e.preventDefault());
     window.addEventListener("resize", fitStageWrappers);
 
-    // Clipboard Paste (Ctrl+V image)
+    // Clipboard Paste (Ctrl+V image) — unter macOS übernimmt pasteClipboardImageNative()
     window.addEventListener("paste", async (e) => {
+      if (I18N.IS_MAC) return;
       if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
       const items = e.clipboardData?.items;
       if (!items) return;
@@ -907,6 +914,15 @@
         }
       }
     });
+  }
+
+  async function pasteClipboardImageNative() {
+    try {
+      const meta = await invoke("load_clipboard_image", { fileName: t("clipboard.fileName") });
+      if (meta) await applyLoadedImageMeta(meta, true);
+    } catch (err) {
+      showToast(String(err), null, true);
+    }
   }
 
   // ==================== TAURI NATIVE EVENTS ====================

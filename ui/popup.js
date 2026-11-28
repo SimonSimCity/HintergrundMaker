@@ -195,7 +195,8 @@
     $("hudCloseBtn").addEventListener("click", () => invoke("close_live_popup"));
 
     window.addEventListener("keydown", async (e) => {
-      if (e.key === "F11") {
+      const isMacFullscreenCombo = I18N.IS_MAC && e.metaKey && e.ctrlKey && e.key.toLowerCase() === "f";
+      if (e.key === "F11" || isMacFullscreenCombo) {
         e.preventDefault();
         isFullscreen = await invoke("toggle_popup_fullscreen");
         $("hudFullscreenBtn").textContent = isFullscreen ? t("popup.window") : t("popup.fullscreen");

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>HintergrundMaker sucht Blackmagic ATEM-Mischer im lokalen Netzwerk und lädt Bilder in deren Media Pool hoch.</string>
+  <key>NSBonjourServices</key>
+  <array>
+    <string>_blackmagic._tcp</string>
+  </array>
+</dict>
+</plist>

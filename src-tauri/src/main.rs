@@ -318,6 +318,48 @@ async fn load_image_bytes(
     })
 }
 
+/// Liest ein Bild direkt aus der System-Zwischenablage (macOS).
+/// WKWebView liefert bei Cmd+V ohne fokussiertes Eingabefeld kein `paste`-Event,
+/// daher wird die Zwischenablage hier nativ gelesen. Gibt `None` zurück, wenn kein Bild vorliegt.
+#[tauri::command]
+async fn load_clipboard_image(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    file_name: String,
+) -> Result<Option<LoadedImageMeta>, String> {
+    #[cfg(target_os = "macos")]
+    {
+        let png = tokio::task::spawn_blocking(read_clipboard_png)
+            .await
+            .map_err(|e| format!("Zwischenablage-Fehler: {e}"))??;
+        match png {
+            Some(bytes) => load_image_bytes(app, state, bytes, file_name).await.map(Some),
+            None => Ok(None),
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = (app, state, file_name);
+        Ok(None)
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn read_clipboard_png() -> Result<Option<Vec<u8>>, String> {
+    let mut clipboard = arboard::Clipboard::new().map_err(|e| format!("Zwischenablage-Fehler: {e}"))?;
+    let data = match clipboard.get_image() {
+        Ok(d) => d,
+        Err(_) => return Ok(None),
+    };
+    let rgba = image::RgbaImage::from_raw(data.width as u32, data.height as u32, data.bytes.into_owned())
+        .ok_or_else(|| "Ungültige Bilddaten in der Zwischenablage.".to_string())?;
+    let mut out = std::io::Cursor::new(Vec::new());
+    DynamicImage::ImageRgba8(rgba)
+        .write_to(&mut out, image::ImageFormat::Png)
+        .map_err(|e| format!("Zwischenablage-Fehler: {e}"))?;
+    Ok(Some(out.into_inner()))
+}
+
 #[tauri::command]
 fn get_current_image_bytes(state: State<'_, AppState>) -> Result<IpcResponse, String> {
     let guard = state.active_image.lock().unwrap();
@@ -760,6 +802,7 @@ fn main() {
             pick_output_folder,
             load_image_file,
             load_image_bytes,
+            load_clipboard_image,
             get_current_image_bytes,
             get_popup_image_bytes,
             update_live_state,

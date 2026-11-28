@@ -496,13 +496,29 @@
     }
   };
 
+  const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
+
+  // Plattformspezifische Begriffe: unter macOS Finder statt Explorer, ⌘ statt Strg/Ctrl, ⌃⌘F statt F11.
+  const MAC_REPLACEMENTS = [
+    [/Windows Explorer|Windows Utforsker/g, "Finder"],
+    [/Explorer|Utforsker/g, "Finder"],
+    [/(Strg|Ctrl)\+/g, "⌘"],
+    [/F11/g, "⌃⌘F"]
+  ];
+
+  function platformize(str) {
+    if (!IS_MAC || typeof str !== "string") return str;
+    for (const [re, sub] of MAC_REPLACEMENTS) str = str.replace(re, sub);
+    return str;
+  }
+
   function normalizeLang(lang) {
     return lang && TRANSLATIONS[lang] ? lang : "de";
   }
 
   function t(lang, key, vars = null) {
     const code = normalizeLang(lang);
-    let str = TRANSLATIONS[code][key] ?? TRANSLATIONS.de[key] ?? key;
+    let str = platformize(TRANSLATIONS[code][key] ?? TRANSLATIONS.de[key] ?? key);
     if (vars) {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replaceAll(`{${k}}`, String(v));
@@ -555,6 +571,7 @@
   }
 
   window.HGM_I18N = {
+    IS_MAC,
     LYRICS_OVERLAYS,
     normalizeLang,
     t,

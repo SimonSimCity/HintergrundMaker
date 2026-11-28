@@ -191,6 +191,45 @@ pub fn open_in_explorer(path_str: &str, select_item: bool) -> Result<(), String>
             .map_err(|e| format!("Explorer konnte nicht geöffnet werden: {e}"))?;
     }
 
+    #[cfg(target_os = "macos")]
+    {
+        if select_item && path.exists() {
+            // `open -R` reveals and selects the item in Finder
+            Command::new("open")
+                .arg("-R")
+                .arg(path)
+                .spawn()
+                .map_err(|e| format!("Finder konnte nicht geöffnet werden: {e}"))?;
+            return Ok(());
+        }
+
+        let target_dir = if path.is_dir() {
+            path.to_path_buf()
+        } else {
+            path.parent().unwrap_or(path).to_path_buf()
+        };
+        let _ = fs::create_dir_all(&target_dir);
+        Command::new("open")
+            .arg(&target_dir)
+            .spawn()
+            .map_err(|e| format!("Finder konnte nicht geöffnet werden: {e}"))?;
+    }
+
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        let _ = select_item;
+        let target_dir = if path.is_dir() {
+            path.to_path_buf()
+        } else {
+            path.parent().unwrap_or(path).to_path_buf()
+        };
+        let _ = fs::create_dir_all(&target_dir);
+        Command::new("xdg-open")
+            .arg(&target_dir)
+            .spawn()
+            .map_err(|e| format!("Dateimanager konnte nicht geöffnet werden: {e}"))?;
+    }
+
     Ok(())
 }
 

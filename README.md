@@ -39,7 +39,29 @@ cargo build --release --manifest-path src-tauri\Cargo.toml
 
 Die fertige Datei liegt unter `src-tauri\target\release\HintergrundMaker.exe`.
 
+## macOS
+
+Die App läuft auch unter macOS (Apple Silicon & Intel, ab macOS 11). Unterschiede zur Windows-Version:
+
+- **Finder** statt Explorer („Im Finder anzeigen“ markiert die Datei direkt).
+- Tastenkürzel mit **`⌘`** statt `Strg` (`⌘O`, `⌘S`, `⌘V`); Vollbild im Live-Popup mit **`⌃⌘F`** (oder Doppelklick).
+- Beim ersten ATEM-Suchlauf fragt macOS nach Zugriff auf das **lokale Netzwerk** — bitte erlauben (nachträglich unter *Systemeinstellungen → Datenschutz & Sicherheit → Lokales Netzwerk*).
+
+Voraussetzungen: [Rust (`rustup`)](https://rustup.rs/), Xcode Command Line Tools (`xcode-select --install`) und Node.js (für die Tauri-CLI via `npx`).
+
+```bash
+# Unit-Tests
+cargo test --manifest-path src-tauri/Cargo.toml
+
+# App-Bundle bauen (HintergrundMaker.app)
+cd src-tauri && npx @tauri-apps/cli@2 build --bundles app
+```
+
+Das fertige Bundle liegt unter `src-tauri/target/release/bundle/macos/HintergrundMaker.app` und kann nach `/Programme` gezogen werden. Da die App nicht signiert/notarisiert ist, beim ersten Start auf einem anderen Mac per **Rechtsklick → Öffnen** starten (oder `xattr -dr com.apple.quarantine HintergrundMaker.app`).
+
+> **Hinweis Linker-Fehler** (`tapi error: malformed file … unknown architecture arm64e.x1-macos`): Die Command Line Tools enthalten ein neueres Beta-SDK als der Linker unterstützt. Abhilfe: `export SDKROOT=$(xcrun --show-sdk-path --sdk macosx26.5)` bzw. das passende SDK unter `/Library/Developer/CommandLineTools/SDKs/` setzen.
+
 ## Einstellungen & Logs
 
-- Benutzereinstellungen: `%APPDATA%\HintergrundMaker\settings.json`
-- Letztes ATEM-Protokoll (bei Bedarf zur Diagnose): `%APPDATA%\HintergrundMaker\atem_last.log`
+- Benutzereinstellungen: `%APPDATA%\HintergrundMaker\settings.json` (macOS: `~/Library/Application Support/HintergrundMaker/settings.json`)
+- Letztes ATEM-Protokoll (bei Bedarf zur Diagnose): `%APPDATA%\HintergrundMaker\atem_last.log` (macOS: `~/Library/Application Support/HintergrundMaker/atem_last.log`)
