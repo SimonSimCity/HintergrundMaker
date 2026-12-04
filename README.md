@@ -11,6 +11,26 @@ Fertige Builds gibt es unter **[Releases](https://github.com/SimonSimCity/Hinter
 
 Builds entstehen automatisch per GitHub Actions (`.github/workflows/build.yml`) bei jedem Push auf `main`; ein Tag `v*` (z. B. `v2.1.0`) erzeugt ein Release mit beiden Dateien.
 
+## Erster Start: Sicherheitswarnung
+
+Die Builds sind (noch) nicht mit einem Entwickler-Zertifikat signiert. Deshalb warnen macOS und Windows beim ersten Start einer heruntergeladenen Datei. Die App ist dadurch nicht unsicher — es fehlt nur der Herkunftsnachweis. Die Freigabe ist pro Rechner nur **einmal** nötig.
+
+### macOS: „Apple konnte nicht überprüfen, ob „HintergrundMaker“ frei von Schadsoftware ist …“
+
+1. App einmal öffnen und die Meldung mit **Fertig** schließen.
+2. **Systemeinstellungen → Datenschutz & Sicherheit** öffnen und nach unten scrollen.
+3. Bei „HintergrundMaker wurde blockiert …“ auf **Trotzdem öffnen** klicken und mit dem Passwort bzw. Touch ID bestätigen.
+
+Ab macOS 15 (Sequoia) funktioniert der frühere Weg über *Rechtsklick → Öffnen* nicht mehr. Alternativ im Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/HintergrundMaker.app
+```
+
+### Windows: „Der Computer wurde durch Windows geschützt“ (SmartScreen)
+
+Auf **Weitere Informationen** klicken, dann **Trotzdem ausführen**.
+
 ## Windows: Direkt starten (Standalone-EXE)
 
 Einfach **`HintergrundMaker.exe`** (nur ~4,4 MB) doppelklicken — fertig.
@@ -66,7 +86,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 cd src-tauri && npx @tauri-apps/cli@2 build --bundles app
 ```
 
-Das fertige Bundle liegt unter `src-tauri/target/release/bundle/macos/HintergrundMaker.app` und kann nach `/Programme` gezogen werden. Da die App nicht signiert/notarisiert ist, beim ersten Start auf einem anderen Mac per **Rechtsklick → Öffnen** starten (oder `xattr -dr com.apple.quarantine HintergrundMaker.app`).
+Das fertige Bundle liegt unter `src-tauri/target/release/bundle/macos/HintergrundMaker.app` und kann nach `/Programme` gezogen werden. Selbst gebaute Apps starten auf dem eigenen Mac ohne Warnung; wird das Bundle an andere Macs weitergegeben, siehe [Erster Start: Sicherheitswarnung](#erster-start-sicherheitswarnung).
 
 > **Hinweis Linker-Fehler** (`tapi error: malformed file … unknown architecture arm64e.x1-macos`): Die Command Line Tools enthalten ein neueres Beta-SDK als der Linker unterstützt. Abhilfe: `export SDKROOT=$(xcrun --show-sdk-path --sdk macosx26.5)` bzw. das passende SDK unter `/Library/Developer/CommandLineTools/SDKs/` setzen.
 
