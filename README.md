@@ -9,7 +9,7 @@ Fertige Builds gibt es unter **[Releases](https://github.com/SimonSimCity/Hinter
 - **Windows:** `HintergrundMaker.exe`
 - **macOS (Apple Silicon & Intel):** `HintergrundMaker-macOS.dmg` bzw. `.zip`
 
-Builds entstehen automatisch per GitHub Actions (`.github/workflows/build.yml`) bei jedem Push auf `main`; ein Tag `v*` (z. B. `v2.1.0`) erzeugt ein Release mit beiden Dateien.
+Builds entstehen automatisch per GitHub Actions (`.github/workflows/build.yml`) bei jedem Push auf `main`. Sobald die Version in `src-tauri/Cargo.toml` erhöht wird, erstellt der Workflow automatisch den Tag `v<Version>` und ein Release mit beiden Dateien.
 
 ## Erster Start: Sicherheitswarnung
 
